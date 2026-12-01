@@ -36,8 +36,8 @@ h2{font-size:var(--t-2)}
 @media (max-width:860px){.topo nav a:not(.btn){display:none}.topo .btn{white-space:nowrap;font-size:.8rem;padding:9px 12px}.topo img{height:34px}}
 
 /* hero industrial com persiana que desce na rolagem */
-.sc-hero{position:relative;height:380vh;background:var(--grafite-2)}
-.sc-sticky{position:sticky;top:76px;height:calc(100vh - 76px);overflow:hidden;display:grid;grid-template-columns:1.05fr .95fr}
+.sc-hero{position:relative;background:var(--grafite-2)}
+.sc-sticky{position:relative;min-height:min(640px,calc(100vh - 76px));overflow:hidden;display:grid;grid-template-columns:1.05fr .95fr}
 .sc-texto{display:flex;flex-direction:column;justify-content:center;padding:var(--s8) max(var(--s3),calc((100vw - var(--max))/2 + var(--s3)));padding-right:var(--s6);color:var(--branco);position:relative;z-index:2}
 .sc-texto .rotulo{color:#B9B9BC}
 .sc-titulos{position:relative;min-height:3.3em;font-size:var(--t-1)}
@@ -50,7 +50,7 @@ h2{font-size:var(--t-2)}
 .medidor small{display:block;font-size:var(--t-5);color:#A9A9AC;text-transform:uppercase;letter-spacing:.1em}
 .regua{flex:1;max-width:220px;height:6px;background:#4A4A4D}
 .regua i{display:block;height:100%;width:0;background:var(--sol-h)}
-.janela{position:relative;overflow:hidden}
+.janela{position:relative;overflow:hidden;min-height:420px}
 /* cena desenhada em CSS: sala com janela ao sol; a persiana blackout desce e apaga a luz */
 .cena{background:#d9d3c8}
 .parede{position:absolute;inset:0 0 28% 0;background:linear-gradient(#e6e1d8,#d6cfc3)}
@@ -74,7 +74,8 @@ h2{font-size:var(--t-2)}
 .ponto{flex:none;width:14px;height:14px;border-radius:50%;background:var(--amarelo);box-shadow:0 0 0 4px rgba(252,199,44,.25);transition:background .4s,box-shadow .4s}
 .selo{position:absolute;left:18%;right:18%;top:calc(12% - 34px);z-index:4;text-align:center;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--preto);background:var(--amarelo);padding:4px 8px;width:max-content;margin:0 auto;opacity:0;transition:opacity .4s}
 @media (max-width:900px){
-  .sc-sticky{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .sc-sticky{grid-template-columns:1fr;grid-template-rows:auto 360px;min-height:0}
+  .janela{min-height:360px}
   .sc-texto{padding:var(--s4) var(--s3)}
   .sc-texto p{display:none}
   .sc-titulos{font-size:2.4rem}

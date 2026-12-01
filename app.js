@@ -31,16 +31,15 @@
       h.classList.toggle('fora', !(p >= +h.dataset.de && p < +h.dataset.ate));
     });
   }
-  function rolar() {
-    var r = hero.getBoundingClientRect();
-    var curso = hero.offsetHeight - (window.innerHeight - 76);
-    alvo = Math.min(1, Math.max(0, curso > 0 ? (76 - r.top) / curso : 0));
-    if (document.hidden) aplicar();
-    else if (!ticking) { ticking = true; requestAnimationFrame(aplicar); }
+  // animacao automatica (sem depender da rolagem): desce em 9s, segura, volta
+  var parado = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function ciclo(now) {
+    var t = now % 11500;
+    alvo = t < 9000 ? t / 9000 : t < 10000 ? 1 : 1 - (t - 10000) / 1500;
+    aplicar();
+    requestAnimationFrame(ciclo);
   }
-  window.addEventListener('scroll', rolar, { passive: true });
-  window.addEventListener('resize', rolar);
-  rolar();
+  if (parado) { alvo = 1; aplicar(); } else requestAnimationFrame(ciclo);
 
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e, i) {
